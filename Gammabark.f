@@ -17,6 +17,8 @@ c******************************************************************************
       include 'Dampdat.com'
       data firstread/0/
       character*80 line
+      character*256 fname
+      logical havebin
 
 
 c*****on first entry to this routine, read damping data from either 
@@ -28,6 +30,24 @@ c    data are present
             nwant = 35
          else
             nwant = 36
+         endif
+c*****a binary copy written by barkbin (same list-directed parse, done
+c     once at install) is read instead when present: identical numbers,
+c     without ~60 ms of formatted reading on every MOOG start
+         inquire (unit=nwant, name=fname)
+         inquire (file=trim(fname)//'.bin', exist=havebin)
+         if (havebin) then
+            open (37, file=trim(fname)//'.bin', access='stream',
+     .            form='unformatted', status='old')
+            read (37) numbark
+            read (37) (wavebk(k),k=1,numbark),
+     .                (idbk(k),k=1,numbark),
+     .                (gammabk(k),k=1,numbark),
+     .                (alphabk(k),k=1,numbark),
+     .                (gammarad(k),k=1,numbark)
+            close (37)
+            firstread = 1
+            go to 11
          endif
          do k=1,30000
             call blankstring (line)
@@ -42,6 +62,7 @@ c    data are present
 10       numbark = k -1
          firstread = 1
       endif
+11    continue
      
 
 c*****identify the Barklem list positions of the wavelength limits of

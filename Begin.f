@@ -52,8 +52,10 @@ c     system.
          call finish (0)
       endif
 10    close (99,status='delete')
-      write (systemcall,*) '\\rm -f tmpsize'
-      call system (systemcall)
+      if (silent .ne. 'y') then
+         write (systemcall,*) '\\rm -f tmpsize'
+         call system (systemcall)
+      endif
       if (maxline .lt. 10) then
          maxline = 24
       else
@@ -62,8 +64,10 @@ c     system.
 
 
 c*****clear the text screen
-      write (systemcall,*) 'clear'
-      call system (systemcall)
+      if (silent .ne. 'y') then
+         write (systemcall,*) 'clear'
+         call system (systemcall)
+      endif
 
 
 c*****open data files carried with the source code: Barklem damping

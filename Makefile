@@ -29,7 +29,7 @@ COMMON =  Atmos.com Dummy.com Equivs.com Factor.com Kappa.com Linex.com \
 	Mol.com Multistar.com Obspars.com Plotval.com Pstuff.com \
 	Quants.com Multimod.com Dampdat.com Source.com
 
-FC = gfortran -fno-range-check -w -fallow-argument-mismatch
+FC = gfortran -O2 -ffp-contract=off -fno-range-check -w -fallow-argument-mismatch
 #FC = gfortran # If you have an old version of gfortran 
 
 # the following lines point to some needed libraries
@@ -38,7 +38,7 @@ SMLIB = /usr/local/scisoft/packages/sm/lib
 AQLIB = /usr/local/scisoft/lib
 
 #        here are the compilation and linking commands
-all: MOOGSILENT ;
+all: MOOGSILENT Barklem.dat.bin BarklemUV.dat.bin ;
 	@echo -----------------------------------------------------------------
 	@echo 
 	@echo make sure that you have entered the proper parameters
@@ -71,4 +71,12 @@ MOOGSILENT:  $(OBJECTS);
 $(OBJECTS): $(COMMON)
 
 clean:
-	-rm -f *.o MOOGSILENT libMOOGSILENT.a
+	-rm -f *.o MOOGSILENT barkbin Barklem*.dat.bin libMOOGSILENT.a
+
+#     binary copies of the Barklem damping tables, read by Gammabark.f in
+#     place of ~29000 formatted reads on every start (same parse, same numbers)
+barkbin: Barkbin.f Blankstring.o
+	$(FC) -o barkbin Barkbin.f Blankstring.o
+
+Barklem.dat.bin BarklemUV.dat.bin: barkbin Barklem.dat BarklemUV.dat
+	./barkbin

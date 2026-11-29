@@ -112,10 +112,10 @@ c*****format statements
 1002  format ('DEVICE OPENING ERROR FOR: postland')
 1009  format ('DEVICE OPENING ERROR FOR: postport')
 1007  format (a80)
-1003  format ('(13hpostlandfile ,a',i1,'$)')
-1004  format ('(13hpostlandfile ,a',i2,'$)')
-1005  format ('(13hpostportfile ,a',i1,'$)')
-1006  format ('(13hpostportfile ,a',i2,'$)')
+1003  format ('(13hpostlandfile ,a',i1,',$)')
+1004  format ('(13hpostlandfile ,a',i2,',$)')
+1005  format ('(13hpostportfile ,a',i1,',$)')
+1006  format ('(13hpostportfile ,a',i2,',$)')
 
 
       end

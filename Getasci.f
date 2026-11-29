@@ -18,10 +18,10 @@ c******************************************************************************
       istat = ivmove(line-1,1)
       if (num .lt. 10) then
          write (errmess,1001) num
-1001     format ('(a',i1,'$)')
+1001     format ('(a',i1,',$)')
       else
          write (errmess,1002) num
-1002     format ('(a',i2,'$)')
+1002     format ('(a',i2,',$)')
       endif
       write (*,errmess) array
       num = 80 - num
